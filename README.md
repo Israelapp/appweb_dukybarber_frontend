@@ -1,125 +1,148 @@
-# ✂️ Duky Barber — Sistema de Reservas Online
+# Duky Barber · Web pública
 
-Aplicación web fullstack desarrollada para automatizar la gestión de citas de una barbería. El cliente puede reservar su turno online 24/7, y el barbero gestiona todo desde un panel de administración.
+Web de la barbería **Duky Barber** (Peñafiel): presentación de servicios, galería y
+reserva de cita online en tres pasos contra la API de Flask del repositorio
+[`appweb_dukybarber_backend`](https://github.com/Israelapp/appweb_dukybarber_backend).
 
-🌐 **Demo en vivo:** [dukybarber.es](https://dukybarber.es)
+- **React 19 + Vite 8** (JavaScript, sin framework CSS).
+- **CSS Modules** con un sistema de diseño propio (negro + dorado).
+- **Prerender SSR en build**: el HTML sale ya renderizado para SEO y primera pintura.
+- **Sin librerías de UI, fuentes ni iconos externos**: todo se sirve desde el dominio.
 
----
+## Qué incluye
 
-## 🚀 Funcionalidades
+| Sección | Contenido |
+| --- | --- |
+| Portada | Foto del local, claim, CTAs, horario, dirección y prueba social (opcional). |
+| Ventajas | Cuatro razones para reservar online. |
+| Servicios | Precio, duración, filtros por categoría y botón que preselecciona el servicio en la reserva. |
+| Galería | Mosaico de fotos con lightbox accesible (teclado + Escape). |
+| Cómo funciona | Tres pasos + cita de marca. |
+| Reserva | Asistente de 3 pasos: servicio → fecha/hora → datos. Huecos reales por duración, honeypot antispam, errores de campo, 409 al ocuparse el hueco y descarga `.ics`. |
+| Contacto | Datos, mapa sin API key, redes y FAQ desplegable. |
+| Pie | Navegación, servicios, contacto y política de privacidad desplegable. |
 
-### Para el cliente
-- Reserva de citas online con selección de fecha y hora disponible
-- Validación de teléfono con formato español (+34)
-- Email de confirmación automático al reservar
-- Mapa de Google Maps con la ubicación de la barbería
-- Código QR para acceso rápido desde móvil
-- Diseño responsive (móvil, tablet, escritorio)
+Extras: barra CTA fija en móvil, menú móvil con foco bloqueado, `prefers-reduced-motion`,
+saltar al contenido, `sitemap.xml`, `robots.txt`, Open Graph, JSON-LD de `HairSalon`
+con catálogo de precios y acción `ReserveAction`.
 
-### Para el barbero (Panel Admin)
-- Dashboard con estadísticas de reservas (total, pendientes, confirmadas, canceladas)
-- Confirmar o cancelar reservas con mensaje personalizado al cliente
-- Email automático al cliente al confirmar o cancelar
-- Configuración del negocio (nombre, horario, días de trabajo, duración de citas)
-- Generador de QR descargable e imprimible
-- Notificación badge en tiempo real de reservas pendientes
+## Requisitos
 
----
+- Node.js 20 o superior (desarrollado con Node 22+; Vite 8 pide Node moderno).
+- Backend en marcha en `http://127.0.0.1:5000` para probar la reserva en local.
 
-## 🛠️ Stack tecnológico
+## Puesta en marcha
 
-### Frontend
-- **React 18** + **Vite**
-- **CSS Modules** con variables CSS personalizadas
-- Fuentes: Bebas Neue + DM Sans
-- Iconos: Font Awesome
-- Mapa: Google Maps Embed API
-
-### Backend
-- **Python** + **Flask**
-- **SQLite** + **Flask-SQLAlchemy**
-- **Flask-CORS** para comunicación frontend/backend
-- **Resend** para emails transaccionales
-- **Gunicorn** como servidor WSGI
-
-### Deploy
-- **Frontend:** Vercel (deploy automático desde GitHub)
-- **Backend:** Render (plan gratuito)
-- **Dominio:** dukybarber.es (Nominalia)
-
----
-
-## 📁 Estructura del proyecto
-
-```
-app.barber/
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx        # Navegación con scroll activo
-│   │   ├── Hero.jsx          # Sección principal con logo
-│   │   ├── Servicios.jsx     # Catálogo con buscador y filtros
-│   │   ├── ServiceCard.jsx   # Tarjeta de servicio
-│   │   ├── Reserva.jsx       # Formulario de reserva con slots
-│   │   └── Footer.jsx        # Footer con mapa y contacto
-│   ├── data/
-│   │   └── servicios.js      # Datos de servicios (fácil de editar)
-│   └── hooks/
-│       └── useServicios.js   # Lógica de filtrado
-│
-duky-backend/
-├── models/
-│   ├── reserva.py            # Modelo de reserva
-│   └── configuracion.py      # Configuración del negocio
-├── routes/
-│   ├── reservas.py           # API REST de reservas y slots
-│   ├── admin.py              # Panel de administración
-│   └── email_service.py      # Emails con Resend
-└── templates/admin/
-    ├── login.html            # Login del admin
-    ├── panel.html            # Dashboard de reservas
-    ├── configuracion.html    # Configuración del negocio
-    └── qr.html               # Generador de QR
-```
-
----
-
-## ⚙️ Instalación local
-
-### Frontend
 ```bash
-cd app.barber
-npm install
+npm ci
+copy .env.example .env.local   # opcional
 npm run dev
 ```
 
-### Backend
+Vite sirve en `http://localhost:5173` y hace proxy de `/api` al backend local
+(ver `vite.config.js`), así no hay CORS ni configuración extra.
+
+`.env.local`:
+
+```env
+# Déjalo vacío para usar /api (proxy en local y rewrite en Vercel)
+VITE_API_URL=
+# O apunta directamente al backend:
+# VITE_API_URL=http://127.0.0.1:5000/api
+```
+
+## Scripts
+
+| Script | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con proxy `/api`. |
+| `npm run build` | Build de cliente + SSR y **prerender** inyectado en `dist/index.html`. |
+| `npm run build:client` | Solo build de cliente (sin prerender). |
+| `npm run images` | Regenera `public/img`, `images.json`, `og.jpg` y favicons desde `assets-src/`. |
+| `npm run preview` | Sirve `dist/` en local (también proxya `/api`). |
+| `npm run lint` | Oxlint sobre `src` y `scripts`. |
+
+## Imágenes
+
+Las fotos originales están en `assets-src/` y **no** se sirven tal cual. El script
+`scripts/images.mjs` genera variantes WebP responsive y un manifiesto con las
+dimensiones reales:
+
 ```bash
-cd duky-backend
-pip install -r requirements.txt
-cp .env.example .env
-# Edita .env con tus credenciales
-python run.py
+npm run images
+npm run build
 ```
 
-### Variables de entorno (.env)
+- Para cambiar una foto, sustituye el archivo en `assets-src/` manteniendo el
+  nombre (o edita `VARIANTES` en el script) y vuelve a ejecutar el comando.
+- `src/data/images.json` es generado: no lo edites a mano.
+- Las imágenes actuales son **placeholders** de Pinterest. Sustitúyelas por fotos
+  reales de la barbería antes de publicar (mismo encuadre y proporción).
+- El hero precarga `hero-1200.webp`; si cambias los anchos, actualiza también el
+  `<link rel="preload">` de `index.html`.
+
+## Contenido editable
+
+- `src/data/site.js`: nombre, claim, dirección, teléfono, email, horario, redes,
+  coordenadas y enlace de reseñas de Google (`GOOGLE_REVIEWS`).
+- `src/data/servicios.js`: catálogo de la web (título, descripción, precio,
+  duración, imagen, etiqueta y categoría).
+- `index.html`: metadatos, Open Graph, JSON-LD y favicons.
+- `public/robots.txt`, `public/sitemap.xml`.
+
+> **Importante:** los `id` de servicio (`fade`, `clasico`, `barba`, `completo`) y sus
+> duraciones deben coincidir con `backend/services/catalogo.py`. Si añades un
+> servicio, actualízalo en los dos sitios.
+
+## Deploy en Vercel
+
+1. Importa el repositorio y usa la configuración detectada (`npm run build`, salida `dist`).
+2. No hace falta definir variables de entorno: con `VITE_API_URL` vacío el navegador
+   llama a `/api`, y `vercel.json` reescribe a Render:
+   `https://appweb-dukybarber-backend.onrender.com/api/*`.
+3. Comprueba que el backend tiene ese dominio permitido en `ALLOWED_ORIGINS`.
+
+`vercel.json` también añade cabeceras de seguridad y caché inmutable para
+`/assets`, `/img` y `/fonts`.
+
+## Rendimiento y estabilidad
+
+- JS ≈ 76 kB gzip, CSS ≈ 10 kB gzip (medido en el build de referencia).
+- Imágenes WebP con `srcset`/`sizes`, `loading="lazy"` fuera del hero y
+  `fetchpriority="high"` en la foto principal.
+- Fuentes Bebas Neue y DM Sans self-hosted (woff2, `font-display: swap`).
+- El backend gratuito de Render duerme: `warmup()` despierta `/health` al cargar y
+  la reserva tiene timeout de 45 s con reintento.
+- Si el hueco se ocupa entre la consulta y el envío, la API responde `409` y la UI
+  vuelve al paso de fecha recargando disponibilidad.
+
+## Accesibilidad
+
+Navegación por teclado, `aria-current` en el menú, foco al cambiar de paso,
+mensajes de error asociados con `aria-describedby`, lightbox con `Escape`,
+contraste alto y respeto a `prefers-reduced-motion`.
+
+## Estructura
+
+```text
+frontend/
+├─ assets-src/            # fotos originales (entrada del pipeline)
+├─ public/                # estáticos: img, fonts, favicons, og, robots, sitemap
+├─ scripts/
+│  ├─ images.mjs          # sharp: WebP responsive, OG, favicons, manifiesto
+│  └─ prerender.mjs       # inyecta el HTML SSR en dist/index.html
+├─ src/
+│  ├─ components/         # Navbar, Hero, Servicios, Galeria, Proceso, Reserva…
+│  ├─ data/               # site.js, servicios.js, images.json
+│  ├─ lib/                # api.js, fechas.js, ics.js, booking.js
+│  ├─ styles/fonts.css
+│  ├─ entry-server.jsx    # renderToString para el prerender
+│  └─ main.jsx            # hydrateRoot si hay HTML prerenderizado
+├─ index.html
+├─ vercel.json
+└─ vite.config.js
 ```
-FLASK_ENV=development
-SECRET_KEY=tu-clave-secreta
-RESEND_API_KEY=tu-api-key-resend
-ADMIN_EMAIL=email-del-barbero@gmail.com
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=tu-password
-APP_URL=https://dukybarber.es
-```
 
----
+## Contacto
 
-## 📬 Contacto
-
-Desarrollado por **Israel De Oca**
-- LinkedIn: [linkedin.com/in/tu-perfil](https://linkedin.com)
-- GitHub: [github.com/Israelapp](https://github.com/Israelapp)
-
----
-
-*Este proyecto fue desarrollado como solución real para una barbería en España, automatizando la gestión de citas y eliminando la necesidad de reservas por teléfono.*
+Desarrollado por [Israel De Oca](https://github.com/Israelapp).

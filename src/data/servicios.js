@@ -1,35 +1,53 @@
-// ── DATOS DE SERVICIOS ──
-// Para agregar un nuevo servicio, simplemente añade un objeto al array.
-
+// Servicios de la barbería. Los precios están en euros (IVA incluido).
+// Para añadir uno nuevo, copia un objeto y cambia los datos.
 export const SERVICIOS = [
   {
-    id: 1,
+    id: "fade",
     title: "Fade & Style",
-    description: "Cortes de precisión adaptados a tu forma de cara y estilo personal. Desde fades clásicos hasta tapers modernos.",
-    image: "https://i.pinimg.com/736x/d2/12/ac/d212acb7c9e33083d98d89dce0fc6141.jpg",
-    categoria: "Corte y Barba",
-    precio: "$10",
-    tag: "Popular",
+    description:
+      "Degradados limpios y cortes de precisión adaptados a tu cara y a tu estilo, del clásico al taper más actual.",
+    image: "servicio-fade",
+    precio: "10 €",
+    desde: true,
+    tag: "Más pedido",
+    categoria: "Corte",
+    duracion: 30,
   },
   {
-    id: 2,
-    title: "Scissor Cut",
-    description: "Trabajo con tijeras para looks texturizados, naturales o en capas. Técnica refinada para un acabado impecable.",
-    image: "https://i.pinimg.com/736x/fe/01/45/fe014573b1addcfe3197d192a1a0d09c.jpg",
-    categoria: "Corte y Barba Clásico",
-    precio: "$15",
+    id: "clasico",
+    title: "Corte a tijera",
+    description:
+      "Técnica de tijera para acabados texturizados y naturales. Un corte que crece bien y aguanta más semanas.",
+    image: "servicio-clasico",
+    precio: "15 €",
+    desde: true,
     tag: "Premium",
+    categoria: "Corte",
+    duracion: 45,
   },
   {
-    id: 3,
-    title: "Servicio Completo",
-    description: "Tratamiento premium que incluye corte personalizado, perfilado de barba y secado profesional.",
-    image: "https://i.pinimg.com/736x/d2/12/ac/d212acb7c9e33083d98d89dce0fc6141.jpg",
-    categoria: "Corte, Barba, Cejas y Secado",
-    precio: "$20",
+    id: "barba",
+    title: "Barba & perfilado",
+    description:
+      "Perfilado, arreglo y acabado con navaja y productos específicos para dejar la barba definida.",
+    image: "servicio-barba",
+    precio: "10 €",
+    desde: true,
+    categoria: "Barba",
+    duracion: 30,
+  },
+  {
+    id: "completo",
+    title: "Servicio completo",
+    description:
+      "Corte personalizado, perfilado de barba, cejas y secado profesional. Sales de la silla listo para lo que venga.",
+    image: "servicio-completo",
+    precio: "20 €",
+    desde: true,
     tag: "Todo incluido",
+    categoria: "Pack",
+    duracion: 60,
   },
 ];
 
-// Categorías únicas generadas automáticamente desde los datos
 export const CATEGORIAS = ["Todos", ...new Set(SERVICIOS.map((s) => s.categoria))];

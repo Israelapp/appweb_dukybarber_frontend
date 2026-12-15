@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      600,
+      900,
+      1200
+    ]
+  },
+  "galeria-1": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      520,
+      960
+    ]
+  },
+  "galeria-2": {
+    "width": 1024,
+    "height": 1280,
+    "widths": [
+      520,
+      960
+    ]
+  },
+  "galeria-3": {
+    "width": 1000,
+    "height": 667,
+    "widths": [
+      520,
+      960
+    ]
+  },
+  "galeria-4": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      520,
+      960
+    ]
+  },
+  "galeria-5": {
+    "width": 736,
+    "height": 414,
+    "widths": [
+      520,
+      736
+    ]
+  },
+  "galeria-6": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      520,
+      960
+    ]
+  },
+  "servicio-fade": {
+    "width": 720,
+    "height": 720,
+    "widths": [
+      480,
+      680
+    ]
+  },
+  "servicio-clasico": {
+    "width": 736,
+    "height": 920,
+    "widths": [
+      480,
+      680
+    ]
+  },
+  "servicio-barba": {
+    "width": 809,
+    "height": 1200,
+    "widths": [
+      480,
+      680
+    ]
+  },
+  "servicio-completo": {
+    "width": 736,
+    "height": 1041,
+    "widths": [
+      480,
+      680
+    ]
+  },
+  "logo": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      96,
+      192,
+      384
+    ]
+  }
+}

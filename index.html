@@ -3,11 +3,189 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Duky Barber</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <title>Duky Barber | Barbería en Peñafiel · Reserva tu cita online</title>
+    <meta
+      name="description"
+      content="Barbería en Peñafiel especializada en cortes fade, tijera y barba. Reserva tu cita online en menos de un minuto. Precios claros y sin esperas."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="format-detection" content="telephone=yes" />
+    <link rel="canonical" href="https://www.dukybarber.es/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Duky Barber" />
+    <meta property="og:title" content="Duky Barber | Barbería en Peñafiel" />
+    <meta
+      property="og:description"
+      content="Cortes fade, tijera y barba con acabado de barbería clásica. Reserva online en menos de un minuto."
+    />
+    <meta property="og:url" content="https://www.dukybarber.es/" />
+    <meta property="og:image" content="https://www.dukybarber.es/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Duky Barber, barbería en Peñafiel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Duky Barber | Barbería en Peñafiel" />
+    <meta
+      name="twitter:description"
+      content="Cortes fade, tijera y barba con acabado de barbería clásica. Reserva online."
+    />
+    <meta name="twitter:image" content="https://www.dukybarber.es/og.jpg" />
+
+    <!-- Iconos -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Recursos críticos -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/bebas-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/dm-sans-latin.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/img/hero-1200.webp"
+      imagesrcset="/img/hero-600.webp 600w, /img/hero-900.webp 900w, /img/hero-1200.webp 1200w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "@id": "https://www.dukybarber.es/#barberia",
+        "name": "Duky Barber",
+        "description": "Barbería en Peñafiel especializada en cortes fade, tijera y barba. Reserva de citas online.",
+        "url": "https://www.dukybarber.es/",
+        "image": "https://www.dukybarber.es/og.jpg",
+        "logo": "https://www.dukybarber.es/apple-touch-icon.png",
+        "telephone": "+34612345678",
+        "email": "reservas@dukybarber.es",
+        "priceRange": "€€",
+        "currenciesAccepted": "EUR",
+        "paymentAccepted": "Efectivo, Tarjeta",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "15 VA-220",
+          "addressLocality": "Peñafiel",
+          "addressRegion": "Castilla y León",
+          "postalCode": "47300",
+          "addressCountry": "ES"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.6002764,
+          "longitude": -4.1180893
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "20:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/danis_barberia/",
+          "https://www.facebook.com/danis_barberia/",
+          "https://www.tiktok.com/danis_barberia/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de barbería",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "priceCurrency": "EUR",
+              "price": "10",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Fade & Style",
+                "description": "Degradados limpios y cortes de precisión."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "EUR",
+              "price": "15",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Corte a tijera",
+                "description": "Acabados texturizados y naturales con tijera."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "EUR",
+              "price": "10",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Barba & perfilado",
+                "description": "Perfilado y acabado de barba con navaja."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "EUR",
+              "price": "20",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Servicio completo",
+                "description": "Corte, barba, cejas y secado profesional."
+              }
+            }
+          ]
+        },
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.dukybarber.es/#reserva",
+            "inLanguage": "es-ES",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Reservation",
+            "name": "Reserva de cita en Duky Barber"
+          }
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif; color: #f5f2ea; background: #0a0a0b">
+        Para reservar tu cita necesitas activar JavaScript. También puedes llamarnos
+        al <a href="tel:+34612345678" style="color: #c9a84c">612 345 678</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

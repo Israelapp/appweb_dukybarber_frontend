@@ -1,99 +1,363 @@
-.navbar {
+.header {
   position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 100;
-  padding: 1.2rem 2rem;
+  inset: 0 0 auto;
+  z-index: 120;
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 6, 7, 0.82), rgba(6, 6, 7, 0));
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.scrolled {
+  background: rgba(10, 10, 11, 0.86);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--line-soft);
+  box-shadow: 0 14px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+.scrolled::before {
+  opacity: 0;
+}
+
+.bar {
+  position: relative;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: linear-gradient(to bottom, rgba(14,14,14,0.97), transparent);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s ease;
+  justify-content: space-between;
+  gap: 1.25rem;
+  height: var(--header-h);
 }
 
-.navbar.solid {
-  background: rgba(14,14,14,0.97);
-}
-
+/* ─── Marca ──────────────────────────────────────────────────────────────── */
 .brand {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.6rem;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201, 168, 76, 0.22), transparent 70%),
+    var(--ink-800);
+  color: var(--gold-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.92;
+  letter-spacing: 0.16em;
+}
+
+.brandText strong {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+.brandText em {
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 600;
   color: var(--gold);
-  text-decoration: none;
+  letter-spacing: 0.42em;
+}
+
+/* ─── Navegación ─────────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav a {
+  position: relative;
+  padding: 0.6rem 0.85rem;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.nav a.activo {
+  color: var(--text);
+}
+
+.nav a.activo::after {
+  width: 1.1rem;
+}
+
+/* ─── Acciones ───────────────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-right: 0.35rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+
+.hours:hover {
+  color: var(--gold-bright);
+}
+
+.phone {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold-bright);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.phone:hover {
+  background: rgba(201, 168, 76, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ─── Hamburguesa ────────────────────────────────────────────────────────── */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(15, 15, 17, 0.6);
+}
+
+.burger span {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--text);
+  border-radius: 2px;
+  transition:
+    transform 0.28s ease,
+    opacity 0.2s ease;
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ─── Menú móvil ─────────────────────────────────────────────────────────── */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: calc(var(--header-h) + 1.5rem) 1.5rem 2rem;
+  background:
+    radial-gradient(70% 50% at 90% 0%, rgba(201, 168, 76, 0.14), transparent 70%),
+    rgba(8, 8, 9, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s;
+}
+
+.drawerOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerNav a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+  letter-spacing: 0.03em;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    color 0.2s ease;
+}
+
+.drawerOpen .drawerNav a {
+  opacity: 1;
+  transform: none;
+}
+
+.drawerNav a:hover,
+.drawerNav a:focus-visible {
+  color: var(--gold-bright);
+}
+
+.drawerNav a svg {
+  margin-left: auto;
+  color: var(--gold);
+}
+
+.drawerIndex {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.drawerFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.drawerTel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--gold-bright);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.drawerFoot p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-.links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
-
-.links a {
-  color: var(--text-muted);
-  text-decoration: none;
+  color: var(--muted);
   font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transition: color var(--transition);
 }
 
-.links a:hover,
-.links a.active {
+.drawerFoot p svg {
   color: var(--gold);
+  flex-shrink: 0;
 }
 
-/* Hamburger */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-}
-.hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: opacity var(--transition);
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: default;
 }
 
-@media (max-width: 640px) {
-  .hamburger { display: flex; }
-
-  .links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    flex-direction: column;
-    gap: 0;
-    background: rgba(14,14,14,0.98);
-    border-top: 1px solid var(--border);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-  }
-  .links.open { max-height: 400px; }
-  .links li a {
-    display: block;
-    padding: 0.9rem 2rem;
-    border-bottom: 1px solid var(--border);
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .hours {
+    display: none;
   }
 }
 
-.brandLogo {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--gold);
+@media (max-width: 900px) {
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .phone {
+    display: grid;
+  }
+}
+
+@media (min-width: 901px) {
+  .drawer,
+  .backdrop {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brandText {
+    display: none;
+  }
 }
