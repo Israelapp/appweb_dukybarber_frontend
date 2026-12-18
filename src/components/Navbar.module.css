@@ -155,24 +155,6 @@
   color: var(--gold-bright);
 }
 
-.phone {
-  display: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--gold-bright);
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.phone:hover {
-  background: rgba(201, 168, 76, 0.1);
-  transform: translateY(-1px);
-}
-
 /* ─── Hamburguesa ────────────────────────────────────────────────────────── */
 .burger {
   display: none;
@@ -293,19 +275,6 @@
   gap: 0.9rem;
 }
 
-.drawerTel {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--gold-bright);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
 .drawerFoot p {
   display: flex;
   align-items: center;
@@ -342,10 +311,6 @@
 
   .burger {
     display: flex;
-  }
-
-  .phone {
-    display: grid;
   }
 }
 

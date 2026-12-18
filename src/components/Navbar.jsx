@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-import { NAV_LINKS, SITE, TEL_URL } from "../data/site";
+import { NAV_LINKS, SITE } from "../data/site";
 import s from "./Navbar.module.css";
 
 export default function Navbar() {
@@ -110,14 +110,6 @@ export default function Navbar() {
               Reservar cita
             </a>
 
-            <a
-              className={s.phone}
-              href={TEL_URL}
-              aria-label={`Llamar al ${SITE.telefonoVisible}`}
-            >
-              <Icon name="phone" size={18} />
-            </a>
-
             <button
               type="button"
               className={`${s.burger} ${abierto ? s.burgerOpen : ""}`}
@@ -159,10 +151,6 @@ export default function Navbar() {
           <a className="btn btn--gold btn--block" href="#reserva" onClick={() => setAbierto(false)}>
             <Icon name="calendar" size={18} />
             Reservar cita
-          </a>
-          <a className={s.drawerTel} href={TEL_URL}>
-            <Icon name="phone" size={18} />
-            {SITE.telefonoVisible}
           </a>
           <p>
             <Icon name="clock" size={15} /> {SITE.horario}

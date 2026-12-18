@@ -27,17 +27,6 @@
   padding-block: 0.85rem;
 }
 
-.llamar {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--gold-bright);
-  flex-shrink: 0;
-}
-
 @media (max-width: 640px) {
   .bar {
     display: flex;

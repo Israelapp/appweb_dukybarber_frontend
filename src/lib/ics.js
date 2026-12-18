@@ -48,8 +48,7 @@ export function descargarICS(reserva, duracionMinutos = 30) {
     `DTEND:${stamp(fin)}`,
     `SUMMARY:${esc(`${reserva.servicio} · ${SITE.nombre}`)}`,
     `DESCRIPTION:${esc(
-      `Cita en ${SITE.nombre}. Servicio: ${reserva.servicio}. ` +
-        `Si necesitas cambiarla, llama al ${SITE.telefonoVisible}.`,
+      `Cita en ${SITE.nombre}. Servicio: ${reserva.servicio}.`,
     )}`,
     `LOCATION:${esc(`${SITE.nombre}, ${SITE.direccion}`)}`,
     "BEGIN:VALARM",

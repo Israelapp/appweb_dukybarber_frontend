@@ -83,7 +83,7 @@ npm run build
 
 ## Contenido editable
 
-- `src/data/site.js`: nombre, claim, dirección, teléfono, email, horario, redes,
+- `src/data/site.js`: nombre, claim, dirección, horario, redes,
   coordenadas y enlace de reseñas de Google (`GOOGLE_REVIEWS`).
 - `src/data/servicios.js`: catálogo de la web (título, descripción, precio,
   duración, imagen, etiqueta y categoría).

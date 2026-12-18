@@ -541,16 +541,6 @@
   margin-top: 0.75rem;
 }
 
-.exitoNota {
-  margin-top: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.exitoNota a {
-  color: var(--gold-bright);
-}
-
 /* ─── Columna lateral ────────────────────────────────────────────────────── */
 .aside {
   position: sticky;
@@ -627,45 +617,6 @@
 .notaPago {
   margin-top: 0.5rem;
   font-size: 0.74rem;
-  color: var(--muted);
-}
-
-.ayuda {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.3rem;
-  padding: 1.35rem 1.4rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-soft);
-  background:
-    radial-gradient(80% 100% at 100% 0%, rgba(201, 168, 76, 0.08), transparent 70%),
-    var(--ink-900);
-}
-
-.ayuda svg {
-  color: var(--gold);
-  margin-bottom: 0.3rem;
-}
-
-.ayuda p {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.ayuda a {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.04em;
-  color: var(--gold-bright);
-}
-
-.ayuda span {
-  font-size: 0.76rem;
-  color: var(--text-soft);
-}
-
-.ayuda span:last-child {
   color: var(--muted);
 }
 

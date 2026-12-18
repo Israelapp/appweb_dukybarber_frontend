@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import { SERVICIOS } from "../data/servicios";
-import { SITE, TEL_URL } from "../data/site";
 import { getSlots, crearReserva } from "../lib/api";
 import { descargarICS } from "../lib/ics";
 import {
@@ -138,7 +137,7 @@ export default function Reserva() {
 
     const telefono = datos.telefono.replace(/[\s.\-()]/g, "");
     if (telefono && !TEL_RE.test(telefono)) {
-      nuevos.telefono = "Teléfono no válido. Ej: 612345678";
+      nuevos.telefono = "Teléfono no válido. Ej: 600000000";
     }
 
     if (!consent) nuevos.consent = "Acepta la política de privacidad para continuar.";
@@ -345,8 +344,7 @@ export default function Reserva() {
 
                     {!cargandoSlots && !errorSlots && slots.length === 0 && (
                       <p className={s.slotsVacio}>
-                        No quedan huecos ese día. Prueba otro o{" "}
-                        <a href={TEL_URL}>llámanos</a>.
+                        No quedan huecos ese día. Prueba con otra fecha.
                       </p>
                     )}
 
@@ -474,7 +472,7 @@ export default function Reserva() {
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="612 345 678"
+                      placeholder="600 000 000"
                       value={datos.telefono}
                       onChange={actualizar("telefono")}
                       aria-invalid={Boolean(errores.telefono)}
@@ -611,11 +609,6 @@ export default function Reserva() {
                     Hacer otra reserva
                   </button>
                 </div>
-
-                <p className={s.exitoNota}>
-                  ¿Necesitas cambiarla? Llámanos al{" "}
-                  <a href={TEL_URL}>{SITE.telefonoVisible}</a>.
-                </p>
               </div>
             )}
           </div>
@@ -648,14 +641,6 @@ export default function Reserva() {
                 </p>
               )}
               <p className={s.notaPago}>El pago se realiza en la barbería.</p>
-            </div>
-
-            <div className={s.ayuda}>
-              <Icon name="phone" size={20} />
-              <p>¿Prefieres hablar con nosotros?</p>
-              <a href={TEL_URL}>{SITE.telefonoVisible}</a>
-              <span>{SITE.horario}</span>
-              <span>{SITE.direccion}</span>
             </div>
           </aside>
         </div>

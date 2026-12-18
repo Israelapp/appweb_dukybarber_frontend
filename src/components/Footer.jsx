@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { NAV_LINKS, SITE, TEL_URL, MAPS_URL } from "../data/site";
+import { NAV_LINKS, SITE, MAPS_URL } from "../data/site";
 import { SERVICIOS } from "../data/servicios";
 import s from "./Footer.module.css";
 
@@ -85,16 +85,8 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <Icon name="phone" size={15} />
-              <a href={TEL_URL}>{SITE.telefonoVisible}</a>
-            </li>
-            <li>
               <Icon name="clock" size={15} />
               <span>{SITE.horario}</span>
-            </li>
-            <li>
-              <Icon name="mail" size={15} />
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </li>
           </ul>
         </div>
@@ -105,8 +97,7 @@ export default function Footer() {
           <summary>Política de privacidad</summary>
           <div className={s.privacidadTexto}>
             <p>
-              <strong>Responsable:</strong> Duky Barber, {SITE.direccion}. Email de
-              contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              <strong>Responsable:</strong> Duky Barber, {SITE.direccion}.
             </p>
             <p>
               <strong>Finalidad:</strong> tus datos (nombre, email, teléfono y
@@ -129,8 +120,8 @@ export default function Footer() {
             <p>
               <strong>Derechos:</strong> puedes ejercer tus derechos de acceso,
               rectificación, supresión, oposición, limitación y portabilidad
-              escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o
-              llamando al {SITE.telefonoVisible}.
+              escribiendo a la dirección postal indicada o acudiendo al
+              establecimiento.
             </p>
             <p>
               <strong>Cookies:</strong> esta web no utiliza cookies de publicidad ni

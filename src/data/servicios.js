@@ -7,7 +7,7 @@ export const SERVICIOS = [
     description:
       "Degradados limpios y cortes de precisión adaptados a tu cara y a tu estilo, del clásico al taper más actual.",
     image: "servicio-fade",
-    precio: "10 €",
+    precio: "15 €",
     desde: true,
     tag: "Más pedido",
     categoria: "Corte",
@@ -19,7 +19,7 @@ export const SERVICIOS = [
     description:
       "Técnica de tijera para acabados texturizados y naturales. Un corte que crece bien y aguanta más semanas.",
     image: "servicio-clasico",
-    precio: "15 €",
+    precio: "20 €",
     desde: true,
     tag: "Premium",
     categoria: "Corte",
@@ -31,7 +31,7 @@ export const SERVICIOS = [
     description:
       "Perfilado, arreglo y acabado con navaja y productos específicos para dejar la barba definida.",
     image: "servicio-barba",
-    precio: "10 €",
+    precio: "15 €",
     desde: true,
     categoria: "Barba",
     duracion: 30,
@@ -42,7 +42,7 @@ export const SERVICIOS = [
     description:
       "Corte personalizado, perfilado de barba, cejas y secado profesional. Sales de la silla listo para lo que venga.",
     image: "servicio-completo",
-    precio: "20 €",
+    precio: "25 €",
     desde: true,
     tag: "Todo incluido",
     categoria: "Pack",

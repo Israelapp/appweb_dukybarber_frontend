@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { SITE, MAPS_URL, MAPS_EMBED_URL, TEL_URL } from "../data/site";
+import { SITE, MAPS_URL, MAPS_EMBED_URL } from "../data/site";
 import s from "./Contacto.module.css";
 
 const FAQ = [
@@ -11,7 +11,7 @@ const FAQ = [
   {
     pregunta: "¿Puedo cambiar o cancelar la cita?",
     respuesta:
-      "Sí. Llámanos o escríbenos con la mayor antelación posible y buscamos otro hueco que te venga mejor.",
+      "Sí. Indícalo con la mayor antelación posible para liberar el hueco y buscamos otro que te venga mejor.",
   },
   {
     pregunta: "¿Cortáis el pelo a niños?",
@@ -55,30 +55,12 @@ export default function Contacto() {
               </li>
               <li>
                 <span className={s.icono}>
-                  <Icon name="phone" size={19} />
-                </span>
-                <div>
-                  <p className={s.etiqueta}>Teléfono</p>
-                  <a href={TEL_URL}>{SITE.telefonoVisible}</a>
-                </div>
-              </li>
-              <li>
-                <span className={s.icono}>
                   <Icon name="clock" size={19} />
                 </span>
                 <div>
                   <p className={s.etiqueta}>Horario</p>
                   <p>{SITE.horario}</p>
                   <p className={s.suave}>Domingo cerrado</p>
-                </div>
-              </li>
-              <li>
-                <span className={s.icono}>
-                  <Icon name="mail" size={19} />
-                </span>
-                <div>
-                  <p className={s.etiqueta}>Email</p>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                 </div>
               </li>
             </ul>
